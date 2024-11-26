@@ -1,168 +1,132 @@
-# ![](https://ga-dash.s3.amazonaws.com/production/assets/logo-9f88ae6c9c3871690e33280fcf557f33.png) Project 3: Web APIs & NLP
+# Project 3: Predicting Subreddit Origin for NCAAW and WNBA Posts
 
-### Description
-
-In week four we learned about a few different classifiers. In week five we're learning about webscraping, APIs, and Natural Language Processing (NLP). This project will put those skills to the test.
-
-For project 3, your goal is two-fold:
-1. Using [PRAW](https://praw.readthedocs.io/en/stable/index.html), you'll collect posts from two subreddits of your choosing.
-2. You'll then use NLP to train a classifier on which subreddit a given post came from. This is a binary classification problem.
-
-
-#### About the API
-
-For this project, you will be using [PRAW](https://praw.readthedocs.io/en/stable/index.html) to collect posts from two different subreddits. 
-
-To help you get started, we have a [notebook](./Reddit-PRAW-tutorial.ipynb) detailing the process of creating an app and obtaining your API credentials.
-
-Note: Rather than working in this template notebook, make a brand new "scraping" notebook (or script), with your own unique work and comments, so you can use this project in a portfolio!
+## Problem Statement
+In the growing landscape of online sports discussions, understanding the origin of posts related to NCAA Women's Basketball (NCAAW) and the Women's National Basketball Association (WNBA) is crucial for targeted content curation and audience engagement. Given a dataset of social media posts from Reddit's platform, including their textual content and metadata, the aim is to develop two predictive models that accurately identifies the subreddit from which each post originates. 
 
 ---
 
-### Requirements
+## Executive Summary
+Introduction: 
+As the popularity of women's basketball continues to rise, so does the volume of discussions on platforms like Reddit, where dedicated communities engage with NCAA Women's Basketball (NCAAW) and Women's National Basketball Association (WNBA) content. This project aims to harness advanced data analytics and machine learning techniques to predict the subreddit origin of posts related to these sports, enabling better understanding and engagement within the online basketball community.
 
-- Gather and prepare your data using PRAW.
-- **Create and compare two models**. Any two classifiers at least of your choosing: random forest, logistic regression, KNN, SVM, etc.
-- A Jupyter Notebook with your analysis for a peer audience of data scientists.
-- An executive summary of your results.
-- A short presentation (5-8 minutes) outlining your process and findings for a semi-technical audience.
+### Objective
+With the growing volume of discussions surrounding women's basketball in various online communities, distinguishing between content from these two subreddits can aid in better understanding user engagement and tailoring content recommendations. This project leverages two datasets containing relevant features of posts from both subreddits.
 
-**Pro Tip:** You can find a good example executive summary [here](https://www.proposify.biz/blog/executive-summary).
+### Expected Outcomes
+The successful implementation of this predictive model will not only categorize posts into their respective subreddits with high accuracy but will also provide insights into the distinguishing features of content in NCAAW and WNBA discussions. This can enhance user experience on platforms where these discussions occur and facilitate better content curation.
 
----
+## Overview
 
-### Necessary Deliverables / Submission
-
-- Code must be in at least one clearly commented Jupyter Notebook.
-- A readme/executive summary in markdown.
-- You must submit your slide deck as a PDF.
-- Materials must be submitted by **10:00 AM (EST) on Tuesday, 11/26**.
-
----
-
-## Rubric
-Your instructors will evaluate your project (for the most part) using the following criteria.  You should make sure that you consider and/or follow most if not all of the considerations/recommendations outlined below **while** working through your project.
-
-For Project 3 the evaluation categories are as follows:<br>
-**The Data Science Process**
-- Problem Statement
+- Problem Statment
+- Executive Statement
+- Objective
+- Expected Outcomes
+- Datasets
+- Requirments
+- Data Exploration Methods
 - Data Collection
-- Data Cleaning & EDA
-- Preprocessing & Modeling
-- Evaluation and Conceptual Understanding
-- Conclusion and Recommendations
+- Findings
 
-**Organization and Professionalism**
-- Organization
-- Visualizations
-- Python Syntax and Control Flow
-- Presentation
+---
+## Datasets
 
-**Scores will be out of 30 points based on the 10 categories in the rubric.** <br>
-*3 points per section*<br>
+- Attributes pulled from Reddit API for both Subreddits for dataframe creation 
 
-| Score | Interpretation |
-| --- | --- |
-| **0** | *Project fails to meet the minimum requirements for this item.* |
-| **1** | *Project meets the minimum requirements for this item, but falls significantly short of portfolio-ready expectations.* |
-| **2** | *Project exceeds the minimum requirements for this item, but falls short of portfolio-ready expectations.* |
-| **3** | *Project meets or exceeds portfolio-ready expectations; demonstrates a thorough understanding of every outlined consideration.* |
+1. id: A unique identifier for each entry or post in the dataset. This is typically a string or alphanumeric value that distinguishes one post from another.
 
+2. created_utc: The timestamp indicating when the post was created, expressed in Coordinated Universal Time (UTC). This is usually in the format of a Unix timestamp, representing the number of seconds since January 1, 1970.
 
-### The Data Science Process
+3. title: The title of the post. This is a brief summary or statement that captures the main topic or idea of the post.
 
-**Problem Statement**
-- Is it clear what the goal of the project is?
-- What type of model will be developed?
-- How will success be evaluated?
-- Is the scope of the project appropriate?
-- Is it clear who cares about this or why this is important to investigate?
-- Does the student consider the audience and the primary and secondary stakeholders?
+4. self_text: The body content of the post, if it is a text post. This field contains the main text that the author has written, providing more details about the topic they are discussing.
 
-**Data Collection**
-- Was enough data gathered to generate a significant result? (At least 1000 posts per subreddit)
-- Was data collected that was useful and relevant to the project?
-- Was data collection and storage optimized through custom functions, pipelines, and/or automation?
-- Was thought given to the server receiving the requests such as considering number of requests per second?
+5. upvotes: The number of upvotes the post has received. This is a measure of how many users found the post valuable or interesting.
 
-**Data Cleaning and EDA**
-- Are missing values imputed/handled appropriately?
-- Are distributions examined and described?
-- Are outliers identified and addressed?
-- Are appropriate summary statistics provided?
-- Are steps taken during data cleaning and EDA framed appropriately?
-- Does the student address whether or not they are likely to be able to answer their problem statement with the provided data given what they've discovered during EDA?
+6. comments: The number of comments made on the post. This indicates the level of engagement and discussion generated by the post.
 
-**Preprocessing and Modeling**
-- Is text data successfully converted to a matrix representation?
-- Are methods such as stop words, stemming, and lemmatization explored?
-- Does the student properly split and/or sample the data for validation/training purposes?
-- Does the student test and evaluate a variety of models to identify a production algorithm (**AT MINIMUM:** two models)?
-- Does the student defend their choice of production model relevant to the data at hand and the problem?
-- Does the student explain how the model works and evaluate its performance successes/downfalls?
+8. url: The link associated with the post, if applicable. This could lead to external content, such as articles or images, or it might point to a source of further information.
 
-**Evaluation and Conceptual Understanding**
-- Does the student accurately identify and explain the baseline score?
-- Does the student select and use metrics relevant to the problem objective?
-- Does the student interpret the results of their model for purposes of inference?
-- Is domain knowledge demonstrated when interpreting results?
-- Does the student provide appropriate interpretation with regards to descriptive and inferential statistics?
+9. author: The username of the person who created the post. This identifies who contributed the content and may provide context about their posting history or reputation.
 
-**Conclusion and Recommendations**
-- Does the student provide appropriate context to connect individual steps back to the overall project?
-- Is it clear how the final recommendations were reached?
-- Are the conclusions/recommendations clearly stated?
-- Does the conclusion answer the original problem statement?
-- Does the student address how findings of this research can be applied for the benefit of stakeholders?
-- Are future steps to move the project forward identified?
+10. subreddit: The name of the subreddit where the post was made. Subreddits are specific communities within Reddit focused on particular topics, and this column tells you the context of the discussion.
 
+- Dateframes that I saved as CSV's before combining into one which contains the attributes listed
+1. wnba.csv
+2. NCAAW.csv
 
-### Organization and Professionalism
+---
+## Requirments(please note that you can remove or keep as is for for all imports but I typically import all my libraries as I like to overprepare based on what my plan is for the data as I go along.)
 
-**Project Organization**
-- Are modules imported correctly (using appropriate aliases)?
-- Are data imported/saved using relative paths?
-- Does the README provide a good executive summary of the project?
-- Is markdown formatting used appropriately to structure notebooks?
-- Are there an appropriate amount of comments to support the code?
-- Are files & directories organized correctly?
-- Are there unnecessary files included?
-- Do files and directories have well-structured, appropriate, consistent names?
-
-**Visualizations**
-- Are sufficient visualizations provided?
-- Do plots accurately demonstrate valid relationships?
-- Are plots labeled properly?
-- Are plots interpreted appropriately?
-- Are plots formatted and scaled appropriately for inclusion in a notebook-based technical report?
-
-**Python Syntax and Control Flow**
-- Is care taken to write human readable code?
-- Is the code syntactically correct (no runtime errors)?
-- Does the code generate desired results (logically correct)?
-- Does the code follows general best practices and style guidelines?
-- Are Pandas functions used appropriately?
-- Are `sklearn` and `NLTK` methods used appropriately?
-
-**Presentation**
-- Is the problem statement clearly presented?
-- Does a strong narrative run through the presentation building toward a final conclusion?
-- Are the conclusions/recommendations clearly stated?
-- Is the level of technicality appropriate for the intended audience?
-- Is the student substantially over or under time?
-- Does the student appropriately pace their presentation?
-- Does the student deliver their message with clarity and volume?
-- Are appropriate visualizations generated for the intended audience?
-- Are visualizations necessary and useful for supporting conclusions/explaining findings?
-
+1. Reddit credentials for the api
+- Overall Imports list
+1. Praw
+2. Pandas
+3. Numpy
+4. Seaborn
+6. Matplotlib
+7. sklearn.preprocessing import StandardScaler
+9. sklearn.model_selection import train_test_split, GridSearchCV
+10. from sklearn.linear_model import LogisticRegression
+11. from sklearn.pipeline import Pipeline
+12. from sklearn.naive_bayes import MultinomialNB
+13. from sklearn import metrics
+14. nltk
+15. from nltk.tokenize import sent_tokenize, word_tokenize, RegexpTokenizer
+16. from nltk.stem import PorterStemmer, WordNetLemmatizer
+17. from nltk.corpus import stopwords, wordnet
+18. from nltk.sentiment.vader import SentimentIntensityAnalyzer
+19. from sklearn.feature_extraction.text import CountVectorizer, TfidfVectorizer
+20. from sklearn.metrics import classification_report,accuracy_score
+21. from sklearn.ensemble import RandomForestClassifier
 
 ---
 
-### Why did we choose this project for you?
-This project covers three of the biggest concepts we cover in the class: Classification Modeling, Natural Language Processing and Data Wrangling/Acquisition.
+## Data Collection
+- Used the Reddit API to pull 1000 posts from each subreddit for wnba and ncaaw.
+1. Features used for my x train was the combined features column that contained my title and self_title column.
+2. Target Variable(thing that I want to predict aka my subreddits) was done on my label column after mapping to 0 and 1 for relation to respective subreddits
 
-Part 1 of the project focuses on **Data wrangling/gathering/acquisition**. This is a very important skill as not all the data you will need will be in clean CSVs or a single table in SQL.  There is a good chance that wherever you land you will have to gather some data from some unstructured/semi-structured sources; when possible, requesting information from an API, but sometimes scraping it because they don't have an API (or it's terribly documented).
+---
 
-Part 2 of the project focuses on **Natural Language Processing** and converting standard text data (like Titles and Comments) into a format that allows us to analyze it and use it in modeling.
+## Table of COntents
+1. [Overview](#Overview)
+2. [Data](#Datasets)
+3. [Requirements](#Requirements)
+4. [Data Collection](#Data_Collection)
+5. [Methodology](#Methodology)
+6. [Findings](#Findings)
 
-Part 3 of the project focuses on **Classification Modeling**.  Given that project 2 was a regression focused problem, we needed to give you a classification focused problem to practice the various models, means of assessment and preprocessing associated with classification.   
+--- 
+
+## Methodology
+1. Data Collection: Gather historical post data from both subreddits, including attributes such as post title, content type (text, image, link), posting time, and engagement metrics (upvotes, comments).
+
+2. Data Analysis/Prep:
+- Use exploratory data analysis (EDA) to identify trends and patterns in addition to seeing which posts belong to which subreddit.
+- Combine the datasets once cleaned, label encoding and then complete text processing since there are title and self_text columnns.
+
+3. Feature Engineering:
+- Combining Text Features: creating a new colim that combines both of my title and self_title columns for a more comprehensive feature.
+- Vectorization: using techniques like TF-IDK or count vectorization to convert the text data into numerical format for model training.
+
+4. Model Development:
+- Train test split: split my combined dataset into training and test sets defining my x and y variables.
+- Choose my two classification models
+- - Logistic Regression
+- - Random Forest
+- Training my models: fit my models on the training data(my x features)
+
+5. Model Evaluation
+- Predictions: using the trained models to make predictions on the test
+- Performance Metrics: Evaluate the models using metrics like accuracy, precision, recall, and F1-score.
+
+---
+
+# Findings
+1. Found 594 nulls in my combined dataset for the self_title column. I figured these were images from reddit based on the platform and what I found in my research and also after talking to my other classmates understanding of Reddit posts.
+
+2. Found 41 nulls in my combined dataset for the author column
+
+3. Found that number of posts for both subreddits from October to end of November which makes sense based on the time I pulled the dataset. College basketball starts end of October witht official season starting the beginning of November plus there are talks of the projected picks for the NBA draft coming up so there is a alot of chatter that went along with that. Another thing to note, is that the WNBA season just started and there are new expanision teams, a new offseason league created in addition to predicting which WNBA team gets the number one draft pick so that makes sense for the uptick in posts during this timeframe.
+
+4. Found that both my models performed at least above an 85% accuracy score which indicates that they were both strong models. Due to this performance, I did not have to do any additional tuning to my hyperparmeters and can say that both models predicted the correct posts for the correct associated subreddit more successfully more often than not.
